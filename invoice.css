@@ -1,0 +1,102 @@
+/* ===========================================================
+   invoice.css — ใบเสร็จ/ใบแจ้งหนี้ กระดาษ A4 แนวตั้ง
+   หน้าจอ: แผ่นกระดาษขาวบนพื้นเข้ม | พิมพ์: เต็มหน้า A4 ขอบ 10 มม. ไม่มีเมนู/ปุ่ม
+   =========================================================== */
+body.inv-body{ background:#202024; color:#e8e6e3; font-family:'Sarabun','Tahoma',sans-serif; margin:0; }
+
+.inv-toolbar{ max-width:210mm; margin:14px auto 0; padding:0 8px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.inv-toolbar .inv-tools{ margin-left:auto; display:flex; gap:8px; flex-wrap:wrap; }
+.inv-doc-no{ color:#9b9894; font-size:.85rem; font-family:monospace; }
+.inv-flash{ max-width:210mm; margin:10px auto 0; padding:0 8px; }
+
+/* ---------- แผ่นกระดาษ ---------- */
+.sheet{
+  width:210mm; min-height:297mm; margin:12px auto 20px; padding:14mm 14mm 12mm;
+  background:#fff; color:#111; box-shadow:0 10px 40px rgba(0,0,0,.5);
+  font-size:10.5pt; line-height:1.45; box-sizing:border-box;
+}
+.sheet *{ box-sizing:border-box; }
+
+.inv-head{ display:flex; justify-content:space-between; gap:16px; padding-bottom:10px; border-bottom:2px solid #111; }
+.inv-shop-name{ font-size:17pt; font-weight:700; line-height:1.2; }
+.inv-shop div{ font-size:9.5pt; color:#333; }
+.inv-doc{ text-align:right; min-width:64mm; }
+.inv-title{ font-size:15pt; font-weight:700; color:#8a0f21; line-height:1.2; margin-bottom:4px; }
+.inv-meta{ margin-left:auto; font-size:9.5pt; border-collapse:collapse; }
+.inv-meta td{ padding:1px 0 1px 10px; text-align:left; }
+.inv-meta td:first-child{ color:#555; text-align:right; }
+.inv-state{ display:inline-block; padding:0 10px; border:1px solid #111; border-radius:3px; font-weight:600; font-size:9pt; }
+.st-paid{ border-color:#1b7a43; color:#1b7a43; }
+.st-due{ border-color:#b45309; color:#b45309; }
+.st-part{ border-color:#1d4e89; color:#1d4e89; }
+.st-open{ border-color:#666; color:#555; }
+
+.inv-parties{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0 10px; }
+.inv-box{ border:1px solid #bbb; border-radius:3px; padding:7px 10px; }
+.inv-box h6{ margin:0 0 3px; font-size:9pt; color:#555; font-weight:600; letter-spacing:0; text-transform:none; }
+.inv-row{ display:flex; gap:6px; font-size:10pt; padding:1px 0; }
+.inv-row .k{ flex:0 0 21mm; color:#555; }
+.inv-row .v{ flex:1; font-weight:500; word-break:break-word; }
+
+.inv-items{ width:100%; border-collapse:collapse; margin-top:2px; font-size:10pt; }
+.inv-items th{ background:#efefef; border:1px solid #999; padding:4px 6px; font-weight:600; font-size:9.5pt; text-align:left; }
+.inv-items td{ border:1px solid #bbb; padding:4px 6px; vertical-align:top; }
+.inv-items .n{ width:11mm; text-align:center; }
+.inv-items .t{ width:25mm; }
+.inv-items .q{ width:16mm; text-align:right; }
+.inv-items .p, .inv-items .a{ width:27mm; text-align:right; }
+
+.inv-bottom{ display:flex; gap:12px; margin-top:8px; align-items:flex-start; }
+.inv-words{ flex:1; border:1px solid #bbb; border-radius:3px; padding:7px 10px; }
+.inv-words .lbl{ font-size:9pt; color:#555; }
+.inv-words .txt{ font-weight:600; font-size:11pt; }
+.inv-words .note{ margin-top:6px; font-size:9pt; color:#444; }
+.inv-totals{ width:72mm; border-collapse:collapse; font-size:10.5pt; }
+.inv-totals td{ padding:3px 6px; border-bottom:1px solid #ccc; }
+.inv-totals td:last-child{ text-align:right; font-variant-numeric:tabular-nums; }
+.inv-totals .grand td{ font-weight:700; border-top:2px solid #111; border-bottom:2px solid #111; font-size:12pt; }
+
+.inv-payments{ margin-top:8px; font-size:9.5pt; color:#333; }
+.inv-payments table{ border-collapse:collapse; width:100%; margin-top:2px; }
+.inv-payments td{ padding:2px 6px; border-bottom:1px dotted #bbb; }
+.inv-payments td:last-child{ text-align:right; }
+.inv-pay{ margin-top:12px; border:1px dashed #777; border-radius:3px; padding:8px 10px; }
+.inv-pay h6{ margin:0 0 6px; font-size:10pt; font-weight:700; letter-spacing:0; text-transform:none; }
+.inv-qr-row{ display:flex; gap:14px; align-items:center; margin-bottom:6px; }
+.inv-qr{ flex:0 0 38mm; width:38mm; }
+.inv-qr .pay-qr{ padding:4px; border:1px solid #ddd; }
+.inv-qr-info .amt{ font-size:15pt; font-weight:700; color:#8a0f21; }
+.inv-qr-info div{ font-size:9.5pt; }
+
+.inv-sign{ display:grid; grid-template-columns:1fr 1fr; gap:22mm; margin-top:16mm; }
+.inv-sign .box{ text-align:center; font-size:9.5pt; color:#333; }
+.inv-sign .line{ border-bottom:1px solid #111; height:11mm; margin-bottom:3px; }
+.inv-foot{ margin-top:9mm; text-align:center; font-size:9pt; color:#555; }
+
+/* ช่องแก้ไขข้อมูลลูกค้า/รถ (staff) — หน้าตาเหมือนข้อความธรรมดา จนกว่าจะกดแก้ไข */
+.ed{ border:0; background:transparent; font:inherit; color:inherit; width:100%; padding:0; outline:0; }
+.ed:not([readonly]){ border-bottom:1px dashed #b3132b; background:#fff7f8; }
+
+.inv-admin{ max-width:210mm; margin:0 auto 30px; padding:0 8px; }
+
+/* ---------- มือถือ: แสดงเต็มความกว้างจอ (พิมพ์ยังเป็น A4 เสมอ) ---------- */
+@media (max-width: 860px){
+  .sheet{ width:auto; min-height:0; margin:12px 8px 20px; padding:16px; }
+  .inv-head, .inv-bottom{ flex-direction:column; }
+  .inv-doc{ text-align:left; } .inv-meta{ margin-left:0; }
+  .inv-parties{ grid-template-columns:1fr; }
+  .inv-totals{ width:100%; }
+  .inv-items{ font-size:9.5pt; }
+}
+
+/* ---------- พิมพ์ ---------- */
+@page{ size:A4 portrait; margin:10mm; }
+@media print{
+  html, body.inv-body{ background:#fff !important; color:#111 !important; }
+  .no-print{ display:none !important; }
+  .sheet{ width:auto; min-height:0; margin:0; padding:0; box-shadow:none; }
+  .inv-items thead{ display:table-header-group; }
+  .inv-items tr, .inv-bottom, .inv-sign, .inv-pay, .inv-parties{ break-inside:avoid; }
+  .ed, .ed:not([readonly]){ border:0 !important; background:transparent !important; }
+  *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+}

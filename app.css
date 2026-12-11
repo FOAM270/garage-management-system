@@ -1,0 +1,89 @@
+/* ===========================================================
+   app.css — โครงเมนูใหม่ + ปรับธีมให้สงบ/เป็นทางการขึ้น
+   โหลดหลัง theme.css และ theme_v2.css เสมอ
+   =========================================================== */
+body.app{ background:var(--black-950) !important; }
+.stripe-bar{ height:4px; animation:none; }
+.card::before{ display:none !important; }
+.card, .card:hover{ transform:none; box-shadow:0 1px 0 rgba(255,255,255,.02), 0 8px 24px rgba(0,0,0,.35); }
+.card:hover{ border-color:var(--line) !important; }
+.btn{ text-transform:none; letter-spacing:0; }
+.btn::after{ display:none; }
+.btn-pulse, .stat-profit h3, .low-stock{ animation:none; }
+.pill, .pill-role-admin, .pill-role-staff{ text-transform:none; letter-spacing:0; }
+.table thead th{ text-transform:none; letter-spacing:0; font-size:.8rem; }
+.stat-card h6{ text-transform:none; letter-spacing:0; font-size:.78rem; }
+
+.app-top{ position:sticky; top:0; z-index:1030; background:#111113; border-bottom:1px solid var(--line); }
+.app-top-in{ max-width:1140px; margin:0 auto; padding:0 16px; display:flex; align-items:center; gap:20px; height:56px; }
+.app-brand{ font-family:var(--font-display); font-weight:700; font-size:1.05rem; color:var(--white); text-decoration:none; white-space:nowrap; }
+.app-brand:hover{ color:var(--white); }
+.app-tabs{ display:flex; align-items:stretch; gap:2px; height:100%; flex:1; }
+.app-tab{
+  display:flex; align-items:center; gap:8px; padding:0 14px; height:100%;
+  color:var(--gray-500); text-decoration:none; font-size:.92rem; font-weight:500;
+  border-bottom:2px solid transparent; transition:color .15s, border-color .15s;
+}
+.app-tab:hover{ color:var(--white); }
+.app-tab.on{ color:var(--white); border-bottom-color:var(--red-500); }
+.app-tab svg, .app-bottom svg, .app-chip svg{
+  width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:0 0 auto;
+}
+.app-user{ margin-left:auto; display:flex; align-items:center; gap:12px; }
+.app-chip{
+  display:flex; align-items:center; gap:8px; color:var(--gray-300); text-decoration:none; font-size:.88rem;
+  padding:5px 10px; border-radius:8px; border:1px solid var(--line);
+}
+.app-chip:hover, .app-chip.on{ color:var(--white); border-color:var(--gray-500); }
+.app-chip-role{ color:var(--gray-500); font-size:.72rem; }
+.app-out{ color:var(--gray-500); font-size:.84rem; text-decoration:none; white-space:nowrap; }
+.app-out:hover{ color:var(--red-500); }
+
+.app-sub{ background:#0d0d0f; border-bottom:1px solid var(--line); }
+.app-sub-in{ max-width:1140px; margin:0 auto; padding:8px 16px; display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; }
+.app-sub-in::-webkit-scrollbar{ display:none; }
+.app-pill{
+  padding:5px 14px; border-radius:999px; font-size:.84rem; color:var(--gray-300); text-decoration:none;
+  white-space:nowrap; border:1px solid transparent; transition:background .15s, color .15s;
+}
+.app-pill:hover{ background:var(--black-800); color:var(--white); }
+.app-pill.on{ background:var(--white); color:var(--black-950); font-weight:600; }
+
+.app-bottom{
+  display:none; position:fixed; left:0; right:0; bottom:0; z-index:1040;
+  background:#111113; border-top:1px solid var(--line);
+  padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+}
+.app-bottom a{
+  flex:1; display:flex; flex-direction:column; align-items:center; gap:3px;
+  font-size:.68rem; color:var(--gray-500); text-decoration:none; padding:4px 0; min-height:44px; justify-content:center;
+}
+.app-bottom svg{ width:22px; height:22px; }
+.app-bottom a.on{ color:var(--white); }
+.app-bottom a.on svg{ stroke:var(--red-500); }
+
+@media (max-width: 767.98px){
+  .app-tabs{ display:none; }
+  .app-bottom{ display:flex; }
+  body.app{ padding-bottom:72px; }
+  .app-chip-role{ display:none; }
+  .app-top-in{ gap:10px; }
+  .view-toggle-wrap{ bottom:78px; }
+}
+body.force-mobile .app-tabs{ display:none; }
+body.force-mobile .app-bottom{ display:flex; max-width:430px; margin:0 auto; }
+body.force-mobile{ padding-bottom:72px; }
+body.force-mobile .app-chip-role{ display:none; }
+body.force-mobile .view-toggle-wrap{ bottom:78px; }
+body.force-desktop .app-tabs{ display:flex; }
+body.force-desktop .app-bottom{ display:none; }
+body.force-desktop{ padding-bottom:0; }
+
+@media print{ .app-top, .app-bottom, .stripe-bar, .view-toggle-wrap{ display:none !important; } }
+
+/* ---------- ป้ายสถานะการชำระเงิน (ใช้ร่วมหลายหน้า) ---------- */
+.pay-st{ display:inline-block; padding:.2rem .65rem; border-radius:999px; font-size:.74rem; font-weight:700; white-space:nowrap; border:1px solid transparent; }
+.pay-st-pending{ background:rgba(232,182,74,.15); color:#e8b64a; border-color:#8a6d2a; }
+.pay-st-paid{ background:rgba(60,180,100,.15); color:#5fd58a; border-color:#2f7a4a; }
+.pay-st-part{ background:rgba(90,150,220,.15); color:#7db4e8; border-color:#3a6a9a; }
+.pay-st-cancel, .pay-st-none{ background:rgba(140,140,150,.15); color:#9b9894; border-color:#4a4a52; }

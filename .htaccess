@@ -1,0 +1,12 @@
+# ป้องกันไฟล์ที่ไม่ควรเปิดผ่านเว็บ (ต้องให้ Apache อ่าน .htaccess — Laragon เปิดไว้ให้แล้ว)
+Options -Indexes
+
+# ไฟล์ข้อมูล/สคริปต์/บันทึก/กุญแจ ห้ามดาวน์โหลดตรงๆ
+<FilesMatch "\.(sql|md|txt|bak|log|key|ini|bat|zip|sh|py)$">
+    Require all denied
+</FilesMatch>
+
+# ไฟล์แกนกลางที่ถูก include จาก PHP เท่านั้น ห้ามเปิดผ่าน URL
+<FilesMatch "^(config|nav_config|layout|crypto|lib_[a-z]+)\.php$">
+    Require all denied
+</FilesMatch>

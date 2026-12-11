@@ -1,0 +1,437 @@
+/* ===========================================================
+   อู่ช่างเบิ้ม — Theme: "Night Shift Garage"
+   Black-red industrial palette, built for a car repair shop.
+   Signature element: animated hazard/racing stripe (caution-tape
+   motif) used as a structural accent, not decoration.
+   =========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
+
+:root{
+  --black-950:#0a0a0b;
+  --black-900:#131315;
+  --black-800:#1c1c1f;
+  --black-700:#28282c;
+  --line:#333338;
+
+  --red-700:#7d0f21;
+  --red-600:#b3132b;
+  --red-500:#d81e3a;
+  --red-glow:#ff3b52;
+
+  --white:#f3f1ee;
+  --gray-300:#c8c6c3;
+  --gray-500:#8d8b89;
+
+  --font-display:'Kanit', 'Sarabun', sans-serif;
+  --font-body:'Sarabun', 'Kanit', sans-serif;
+  --font-mono:'JetBrains Mono', monospace;
+
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+}
+
+/* ---------- base ---------- */
+body{
+  background:var(--black-950) !important;
+  color:var(--white);
+  font-family:var(--font-body);
+}
+
+h1,h2,h3,h4,h5,h6,.navbar-brand{
+  font-family:var(--font-display);
+  letter-spacing:.01em;
+}
+
+/* ---------- signature: hazard stripe ---------- */
+.stripe-bar{
+  height:6px;
+  width:100%;
+  background:repeating-linear-gradient(
+    -45deg,
+    var(--red-600) 0 18px,
+    var(--black-900) 18px 36px
+  );
+  background-size:200% 100%;
+  animation:stripe-crawl 6s linear infinite;
+}
+@keyframes stripe-crawl{
+  from{ background-position:0 0; }
+  to{ background-position:-72px 0; }
+}
+
+/* ---------- page entrance ---------- */
+.fade-up{
+  opacity:0;
+  animation:fadeUp .55s var(--ease) forwards;
+}
+@keyframes fadeUp{
+  from{ opacity:0; transform:translateY(14px); }
+  to{ opacity:1; transform:translateY(0); }
+}
+.stagger > *{ opacity:0; animation:fadeUp .5s var(--ease) forwards; }
+.stagger > *:nth-child(1){ animation-delay:.03s; }
+.stagger > *:nth-child(2){ animation-delay:.08s; }
+.stagger > *:nth-child(3){ animation-delay:.13s; }
+.stagger > *:nth-child(4){ animation-delay:.18s; }
+.stagger > *:nth-child(5){ animation-delay:.23s; }
+.stagger > *:nth-child(n+6){ animation-delay:.28s; }
+
+/* ---------- navbar ---------- */
+.navbar.bg-dark, .navbar.bg-danger{
+  background:linear-gradient(180deg, var(--black-900), var(--black-950)) !important;
+  border-bottom:1px solid var(--line);
+  box-shadow:0 2px 0 var(--red-700);
+}
+.navbar-brand{ color:var(--white) !important; font-weight:700; }
+.navbar .btn-outline-light{
+  border-color:var(--red-600);
+  color:var(--white);
+  transition:all .25s var(--ease);
+}
+.navbar .btn-outline-light:hover{
+  background:var(--red-600);
+  border-color:var(--red-600);
+  box-shadow:0 0 16px rgba(216,30,58,.55);
+}
+.navbar .btn-outline-danger{
+  border-color:var(--red-600);
+  color:var(--red-500);
+}
+.navbar .btn-outline-danger:hover{
+  background:var(--red-600);
+  color:var(--white);
+  box-shadow:0 0 16px rgba(216,30,58,.55);
+}
+
+/* ---------- cards ---------- */
+.card{
+  background:var(--black-900) !important;
+  border:1px solid var(--line) !important;
+  box-shadow:0 10px 30px rgba(0,0,0,.45);
+  transition:transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease);
+}
+.card:hover{
+  transform:translateY(-3px);
+  border-color:var(--red-700) !important;
+  box-shadow:0 16px 40px rgba(0,0,0,.55), 0 0 0 1px rgba(216,30,58,.15);
+}
+.card.bg-white{ background:var(--black-900) !important; }
+.text-secondary, .text-muted{ color:var(--gray-500) !important; }
+.text-dark{ color:var(--white) !important; }
+
+/* login container keeps its own spotlight look */
+.login-container .card{
+  background:radial-gradient(circle at 50% -10%, var(--black-800), var(--black-950)) !important;
+}
+
+/* ---------- buttons ---------- */
+.btn{
+  font-family:var(--font-display);
+  font-weight:600;
+  border-radius:8px;
+  position:relative;
+  overflow:hidden;
+  transition:transform .2s var(--ease), box-shadow .25s var(--ease), filter .25s var(--ease);
+}
+.btn:active{ transform:scale(.97); }
+.btn::after{
+  content:"";
+  position:absolute; inset:0;
+  background:linear-gradient(115deg, transparent 20%, rgba(255,255,255,.16) 40%, transparent 60%);
+  transform:translateX(-120%);
+  transition:transform .6s var(--ease);
+}
+.btn:hover::after{ transform:translateX(120%); }
+
+.btn-danger, .btn-primary, .btn-dark{
+  background:linear-gradient(135deg, var(--red-600), var(--red-700)) !important;
+  border:1px solid var(--red-500) !important;
+  color:var(--white) !important;
+}
+.btn-danger:hover, .btn-primary:hover, .btn-dark:hover{
+  box-shadow:0 6px 22px rgba(216,30,58,.45);
+  filter:brightness(1.08);
+}
+.btn-warning{
+  background:linear-gradient(135deg,#e8b64a,#b3812a) !important;
+  border:1px solid #e8b64a !important;
+  color:var(--black-950) !important;
+}
+.btn-info{
+  background:linear-gradient(135deg,#3b3b40,#222225) !important;
+  border:1px solid var(--line) !important;
+  color:var(--white) !important;
+}
+.btn-secondary, .btn-outline-secondary{
+  background:var(--black-800) !important;
+  border:1px solid var(--line) !important;
+  color:var(--gray-300) !important;
+}
+.btn-outline-secondary:hover{ color:var(--white) !important; border-color:var(--red-600) !important; }
+
+/* primary CTA ambient pulse (used once per view, not everywhere) */
+.btn-pulse{ animation:pulseGlow 2.6s ease-in-out infinite; }
+@keyframes pulseGlow{
+  0%,100%{ box-shadow:0 0 0 rgba(216,30,58,0); }
+  50%{ box-shadow:0 0 20px rgba(216,30,58,.5); }
+}
+
+/* ---------- forms ---------- */
+.form-control, .form-select{
+  background:var(--black-800) !important;
+  border:1px solid var(--line) !important;
+  color:var(--white) !important;
+}
+.form-control::placeholder{ color:var(--gray-500); }
+.form-control:focus, .form-select:focus{
+  border-color:var(--red-600) !important;
+  box-shadow:0 0 0 .2rem rgba(216,30,58,.25) !important;
+}
+.form-label{ color:var(--gray-300); font-weight:600; font-size:.85rem; }
+
+/* ---------- tabs (login switcher) ---------- */
+.nav-pills{
+  background:var(--black-800);
+  border-radius:10px;
+  padding:4px;
+}
+.nav-pills .nav-link{
+  color:var(--gray-500);
+  border-radius:8px;
+  font-family:var(--font-display);
+  transition:color .25s var(--ease), background .25s var(--ease);
+}
+.nav-pills .nav-link.active{
+  background:linear-gradient(135deg, var(--red-600), var(--red-700)) !important;
+  color:var(--white) !important;
+  box-shadow:0 4px 16px rgba(216,30,58,.4);
+}
+
+/* ---------- tables ---------- */
+.table{ color:var(--white); }
+.table > :not(caption) > * > *{
+  background:transparent;
+  border-bottom-color:var(--line);
+  color:var(--white);
+}
+.table-dark, thead.table-dark, .table thead{
+  background:var(--black-800) !important;
+}
+.table thead th, .table-dark th{
+  color:var(--red-500) !important;
+  font-family:var(--font-display);
+  font-weight:600;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  font-size:.78rem;
+  border-bottom:2px solid var(--red-700) !important;
+}
+.table-striped>tbody>tr:nth-of-type(odd)>*{
+  background-color:rgba(255,255,255,.02);
+}
+.table-hover>tbody>tr:hover>*{
+  background-color:rgba(216,30,58,.08);
+  transition:background-color .2s var(--ease);
+}
+.table-light, .table thead.table-light{ background:var(--black-800) !important; }
+.table td, .table th{ vertical-align:middle; }
+.font-monospace{ font-family:var(--font-mono) !important; }
+
+/* totals row emphasis */
+.table .table-dark.fw-bold td, tr.total-row td{
+  background:linear-gradient(90deg, var(--black-800), var(--black-900)) !important;
+  color:var(--white) !important;
+  border-top:2px solid var(--red-600) !important;
+}
+.text-danger{ color:var(--red-500) !important; }
+.text-warning{ color:#e8b64a !important; }
+
+/* ---------- badges ---------- */
+.badge.bg-light{
+  background:var(--black-800) !important;
+  color:var(--gray-300) !important;
+  border:1px solid var(--line) !important;
+}
+
+/* ---------- alerts ---------- */
+.alert-danger{
+  background:rgba(216,30,58,.12) !important;
+  border:1px solid var(--red-700) !important;
+  color:var(--red-glow) !important;
+}
+
+/* ---------- stat cards (admin) ---------- */
+.stat-card{
+  border-radius:12px;
+  padding:1.1rem 1.25rem;
+  border:1px solid var(--line);
+  position:relative;
+  overflow:hidden;
+}
+.stat-card h6{ color:var(--gray-500); font-weight:500; margin-bottom:.35rem; }
+.stat-card h3{ font-family:var(--font-mono); font-weight:700; margin:0; }
+.stat-cost{ background:var(--black-800); }
+.stat-cost h3{ color:var(--gray-300); }
+.stat-revenue{ background:var(--black-900); border-color:var(--red-700); }
+.stat-revenue h3{ color:var(--white); }
+.stat-profit{
+  background:linear-gradient(135deg, var(--red-700), var(--black-900));
+  border-color:var(--red-500);
+}
+.stat-profit h3{ color:var(--red-glow); animation:pulseGlow 3s ease-in-out infinite; }
+
+/* ---------- modals ---------- */
+.modal-content{
+  background:var(--black-900);
+  border:1px solid var(--red-700);
+  color:var(--white);
+}
+.modal-header{ border-bottom:1px solid var(--line); }
+.modal-header.bg-info{ background:linear-gradient(135deg, var(--black-800), var(--black-900)) !important; }
+.modal-header.bg-secondary{ background:linear-gradient(135deg, var(--black-800), var(--black-900)) !important; }
+.modal-footer{ border-top:1px solid var(--line); }
+.btn-close{ filter:invert(1); }
+
+/* ---------- status / role / stock badges ---------- */
+.pill{
+  display:inline-block; padding:.3rem .75rem; border-radius:999px;
+  font-family:var(--font-display); font-size:.75rem; font-weight:600; letter-spacing:.02em;
+}
+.pill-progress{ background:rgba(216,30,58,.15); color:var(--red-glow); border:1px solid var(--red-700); }
+.pill-progress::before{ content:"● "; }
+.pill-done{ background:rgba(255,255,255,.08); color:var(--gray-300); border:1px solid var(--line); }
+.pill-role-admin{ background:linear-gradient(135deg,var(--red-600),var(--red-700)); color:var(--white); padding:.2rem .6rem; border-radius:6px; font-size:.72rem; font-weight:600; }
+.pill-role-staff{ background:var(--black-800); color:var(--gray-300); padding:.2rem .6rem; border-radius:6px; font-size:.72rem; font-weight:600; border:1px solid var(--line); }
+.low-stock{ color:var(--red-glow) !important; font-weight:700; animation:pulseGlow 2.2s ease-in-out infinite; }
+.low-stock-row{ box-shadow:inset 3px 0 0 var(--red-600); }
+
+/* ---------- invoice: keep it print-legible ---------- */
+.invoice-box{
+  background:var(--black-900) !important;
+  border:1px solid var(--line) !important;
+  box-shadow:0 16px 44px rgba(0,0,0,.5);
+}
+@media print{
+  body, .invoice-box, .table, .card{ background:#fff !important; color:#000 !important; box-shadow:none !important; }
+  .table thead th{ color:#000 !important; border-bottom:2px solid #000 !important; }
+  .stripe-bar, .no-print{ display:none !important; }
+  .text-danger{ color:#b3132b !important; }
+}
+
+/* ===========================================================
+   RESPONSIVE — mobile & tablet
+   =========================================================== */
+
+/* Collapsible navbar (hamburger menu) look, shared by every page */
+.navbar-toggler{
+  border-color:var(--red-600) !important;
+  padding:.25rem .5rem;
+}
+.navbar-toggler:focus{ box-shadow:0 0 0 .2rem rgba(216,30,58,.35); }
+.navbar-collapse.collapsing, .navbar-collapse.show{
+  background:var(--black-900);
+  border-top:1px solid var(--line);
+  margin-top:.5rem;
+  padding:.75rem;
+  border-radius:10px;
+}
+
+@media (max-width: 991.98px){
+  .navbar .container{ flex-wrap:wrap; }
+  .navbar-collapse .btn{ width:100%; text-align:left; }
+  .navbar-collapse .pill-role-admin,
+  .navbar-collapse .pill-role-staff{ align-self:flex-start; }
+}
+
+@media (max-width: 767.98px){
+  /* login page: less dead space above the card on short phone screens */
+  .login-container{ margin-top:28px !important; }
+
+  /* stat cards: smaller numbers so 2-up rows don't wrap oddly */
+  .stat-card{ padding:.85rem 1rem; }
+  .stat-card h3{ font-size:1.35rem; }
+  .stat-card h6{ font-size:.75rem; }
+
+  /* navbar brand: shrink so the hamburger always has room */
+  .navbar-brand{ font-size:1rem; max-width:70%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+  /* the inline "add part / add service" rows on dashboard.php:
+     force them to wrap into stacked, full-width, thumb-friendly controls
+     instead of squeezing a select + 2 inputs + button onto one line */
+  .card form.d-flex{ flex-wrap:wrap; }
+  .card form.d-flex > select,
+  .card form.d-flex > input{ flex:1 1 100%; max-width:100% !important; }
+  .card form.d-flex > button{ flex:1 1 100%; }
+
+  /* dense data tables: tighten padding & font so more columns fit
+     before table-responsive's horizontal scroll kicks in */
+  .table.small, table.table-hover.small{ font-size:.78rem; }
+  .table td, .table th{ padding:.45rem .5rem; }
+
+  /* modals: use more of the viewport width, less side gutter */
+  .modal-dialog{ margin:.75rem; }
+
+  /* card padding: a bit tighter to fit more on a small screen without scrolling forever */
+  .card.p-4{ padding:1.15rem !important; }
+}
+
+/* ===========================================================
+   VIEW TOGGLE — ปุ่มสลับ "มือถือ / คอมพิวเตอร์"
+   บังคับ layout ตามที่เลือก ไม่ยึดตามขนาดจอจริงอย่างเดียว
+   =========================================================== */
+.view-toggle-wrap{
+  position:fixed; right:14px; bottom:14px; z-index:1080;
+  display:flex; gap:4px; padding:4px;
+  background:var(--black-900); border:1px solid var(--red-700);
+  border-radius:999px; box-shadow:0 8px 24px rgba(0,0,0,.5);
+}
+.view-toggle-option{
+  border:none; background:transparent; color:var(--gray-300);
+  font-family:var(--font-display); font-size:.75rem; font-weight:600;
+  padding:.4rem .7rem; border-radius:999px; cursor:pointer;
+  transition:background .2s var(--ease), color .2s var(--ease);
+}
+.view-toggle-option.active{
+  background:linear-gradient(135deg, var(--red-600), var(--red-700));
+  color:var(--white);
+}
+@media print{ .view-toggle-wrap{ display:none !important; } }
+
+/* ---- force-mobile: simulate a phone layout even on a wide desktop window ---- */
+body.force-mobile{
+  max-width:430px !important; margin:0 auto !important; min-height:100vh;
+  overflow-x:hidden; box-shadow:0 0 60px rgba(0,0,0,.75);
+}
+body.force-mobile .row > [class^="col-"],
+body.force-mobile .row > [class*=" col-"]{
+  flex:0 0 100% !important; max-width:100% !important;
+}
+body.force-mobile .navbar-collapse{ display:none !important; flex-basis:100%; }
+body.force-mobile .navbar-collapse.show{ display:block !important; }
+body.force-mobile .navbar-toggler{ display:block !important; }
+body.force-mobile .navbar-collapse .d-flex{ flex-direction:column !important; }
+body.force-mobile .login-container{ margin-top:28px !important; max-width:100% !important; }
+body.force-mobile .stat-card{ padding:.85rem 1rem; }
+body.force-mobile .stat-card h3{ font-size:1.35rem; }
+body.force-mobile .stat-card h6{ font-size:.75rem; }
+body.force-mobile .navbar-brand{ font-size:1rem; max-width:60%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+body.force-mobile .card form.d-flex{ flex-wrap:wrap; }
+body.force-mobile .card form.d-flex > select,
+body.force-mobile .card form.d-flex > input{ flex:1 1 100%; max-width:100% !important; }
+body.force-mobile .card form.d-flex > button{ flex:1 1 100%; }
+body.force-mobile .table.small, body.force-mobile table.table-hover.small{ font-size:.74rem; }
+body.force-mobile .table td, body.force-mobile .table th{ padding:.4rem .45rem; }
+body.force-mobile .modal-dialog{ margin:.75rem; max-width:calc(100% - 1.5rem); }
+body.force-mobile .card.p-4{ padding:1.1rem !important; }
+body.force-mobile .invoice-box{ padding:16px !important; }
+body.force-mobile .view-toggle-wrap{ right:8px; bottom:8px; }
+
+/* ---- force-desktop: keep the full multi-column layout even on a real phone ---- */
+body.force-desktop{ min-width:1280px; overflow-x:auto; }
+body.force-desktop .navbar-toggler{ display:none !important; }
+body.force-desktop .navbar-collapse{ display:flex !important; flex-basis:auto; }
+body.force-desktop .navbar-collapse .d-flex{ flex-direction:row !important; }

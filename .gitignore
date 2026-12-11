@@ -1,0 +1,20 @@
+# กุญแจเข้ารหัสและข้อมูลความลับ
+/storage/
+*.key
+
+# ไฟล์ตั้งค่าเฉพาะเครื่อง (ถ้าต้องการแยก config)
+# config.php
+
+# รูปภาพที่อัปโหลดจริง (คงโฟลเดอร์ไว้ด้วย .gitkeep)
+/assets/vehicles/*
+!/assets/vehicles/.gitkeep
+/assets/staff/*
+!/assets/staff/.gitkeep
+/assets/team/*
+!/assets/team/.gitkeep
+
+# ไฟล์ระบบปฏิบัติการ / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

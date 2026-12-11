@@ -1,0 +1,169 @@
+/* ===========================================================
+   theme_v2.css — Design System เพิ่มเติมของระบบติดตามรถ
+   โหลดต่อจาก theme.css เสมอ (ไม่แก้ theme.css เดิม)
+   ยึดโทน Night Shift Garage เดิม: ดำ-แดง + hazard stripe
+   =========================================================== */
+
+/* ---------- Status Badge (ข้อ 17) ---------- */
+.status-badge{
+  display:inline-block; padding:.35rem .8rem; border-radius:999px;
+  font-family:var(--font-display); font-size:.75rem; font-weight:700;
+  letter-spacing:.02em; white-space:nowrap; border:1px solid transparent;
+}
+.status-sm{ font-size:.68rem; padding:.2rem .6rem; }
+.status-lg{ font-size:.9rem; padding:.5rem 1.1rem; }
+
+/* แต่ละสถานะมีสีเฉพาะตัว แต่ยังอยู่ในระบบสีเดียวกัน */
+.st-received   { background:rgba(140,140,150,.15); color:#c8c6c3; border-color:#4a4a52; }
+.st-inspecting { background:rgba(90,150,220,.15);  color:#7db4e8; border-color:#3a6a9a; }
+.st-waiting    { background:rgba(232,182,74,.15);  color:#e8b64a; border-color:#8a6d2a; }
+.st-repairing  { background:rgba(216,30,58,.18);   color:var(--red-glow); border-color:var(--red-700); }
+.st-painting   { background:rgba(170,100,220,.15); color:#b98ae0; border-color:#6a4a8a; }
+.st-testing    { background:rgba(80,180,200,.15);  color:#6ec8d8; border-color:#3a7a8a; }
+.st-cleaning   { background:rgba(120,190,150,.15); color:#7fd0a0; border-color:#3a7a56; }
+.st-qc         { background:rgba(232,182,74,.2);   color:#f0c766; border-color:#8a6d2a; }
+.st-done       { background:rgba(60,180,100,.18);  color:#5fd58a; border-color:#2f7a4a; }
+.st-delivered  { background:rgba(60,180,100,.28);  color:#7fe0a5; border-color:#3f9a5f; }
+
+/* ---------- ป้ายทะเบียน ---------- */
+.plate-tag{
+  display:inline-block; font-family:var(--font-mono); font-weight:700;
+  background:var(--black-800); border:1px solid var(--red-700);
+  color:var(--white); padding:.3rem .8rem; border-radius:6px; letter-spacing:.06em;
+}
+.plate-lg{ font-size:1.5rem; padding:.45rem 1.1rem; }
+
+/* ---------- Progress ---------- */
+.progress-track{
+  height:8px; background:var(--black-800); border-radius:999px;
+  overflow:hidden; border:1px solid var(--line);
+}
+.progress-lg{ height:14px; }
+.progress-fill{
+  height:100%; border-radius:999px;
+  background:linear-gradient(90deg, var(--red-700), var(--red-glow));
+  box-shadow:0 0 14px rgba(255,59,82,.5);
+  transition:width .6s var(--ease);
+}
+
+/* ---------- KPI cards (Admin Dashboard ข้อ 12) ---------- */
+.kpi{
+  background:var(--black-900); border:1px solid var(--line); border-left:3px solid var(--line);
+  border-radius:10px; padding:.85rem 1rem; height:100%;
+  display:flex; flex-direction:column; justify-content:center;
+  transition:border-color .25s var(--ease), transform .25s var(--ease);
+}
+.kpi:hover{ transform:translateY(-2px); }
+.kpi-label{ color:var(--gray-500); font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; }
+.kpi-value{ font-family:var(--font-mono); font-size:1.7rem; font-weight:700; color:var(--white); line-height:1.2; }
+.kpi-active{ border-left-color:var(--red-500); } .kpi-active .kpi-value{ color:var(--red-glow); }
+.kpi-warn{ border-left-color:#e8b64a; }         .kpi-warn .kpi-value{ color:#e8b64a; }
+.kpi-info{ border-left-color:#6ec8d8; }         .kpi-info .kpi-value{ color:#6ec8d8; }
+.kpi-done{ border-left-color:#5fd58a; }         .kpi-done .kpi-value{ color:#5fd58a; }
+
+/* ---------- การ์ดรถในหน้ารายการ ---------- */
+.veh-card{ overflow:hidden; cursor:pointer; }
+.veh-thumb{ position:relative; height:160px; background:var(--black-800); overflow:hidden; }
+.veh-thumb img{ width:100%; height:100%; object-fit:cover; transition:transform .4s var(--ease); }
+.veh-card:hover .veh-thumb img{ transform:scale(1.06); }
+.veh-thumb-empty{
+  width:100%; height:100%; display:flex; align-items:center; justify-content:center;
+  font-size:3rem; opacity:.25;
+}
+.veh-thumb .status-badge{ position:absolute; top:10px; left:10px; backdrop-filter:blur(6px); }
+
+/* การ์ดรถเป็นลิงก์ ต้องกันสีลิงก์ทับ */
+a .card, a .card *{ text-decoration:none; }
+
+/* ---------- Timeline (ข้อ 2) ---------- */
+.timeline{ position:relative; padding-left:26px; }
+.timeline::before{
+  content:""; position:absolute; left:7px; top:6px; bottom:6px; width:2px;
+  background:linear-gradient(180deg, var(--red-600), var(--line));
+}
+.tl-item{ position:relative; padding-bottom:1.6rem; }
+.tl-item:last-child{ padding-bottom:0; }
+.tl-dot{
+  position:absolute; left:-26px; top:4px; width:16px; height:16px; border-radius:50%;
+  background:var(--black-800); border:3px solid var(--red-600);
+  box-shadow:0 0 12px rgba(216,30,58,.5);
+}
+.tl-dot.st-done, .tl-dot.st-delivered{ border-color:#5fd58a; box-shadow:0 0 12px rgba(95,213,138,.5); }
+.tl-dot.st-waiting, .tl-dot.st-qc{ border-color:#e8b64a; box-shadow:0 0 12px rgba(232,182,74,.5); }
+.tl-time{ font-family:var(--font-mono); font-size:.78rem; color:var(--red-500); font-weight:600; }
+.tl-title{ color:var(--white); font-weight:600; margin:.15rem 0 .2rem; }
+.tl-desc{ color:var(--gray-300); font-size:.85rem; margin-bottom:.35rem; }
+.tl-by{ color:var(--gray-500); font-size:.75rem; margin-top:.4rem; }
+.tl-photos{ display:flex; gap:6px; flex-wrap:wrap; margin-top:.5rem; }
+.tl-photos img{
+  width:72px; height:72px; object-fit:cover; border-radius:8px;
+  border:1px solid var(--line); transition:transform .25s var(--ease), border-color .25s var(--ease);
+}
+.tl-photos img:hover{ transform:scale(1.08); border-color:var(--red-500); }
+
+/* ---------- Gallery ---------- */
+.gallery{ display:grid; grid-template-columns:repeat(auto-fill, minmax(110px,1fr)); gap:10px; }
+.gal-item{ margin:0; }
+.gal-item img{
+  width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:8px;
+  border:1px solid var(--line); transition:transform .25s var(--ease), border-color .25s var(--ease);
+}
+.gal-item img:hover{ transform:scale(1.04); border-color:var(--red-500); }
+.gal-item figcaption{ font-size:.68rem; color:var(--gray-300); margin-top:.3rem; line-height:1.35; }
+.latest-photo{
+  width:100%; max-height:380px; object-fit:cover; border-radius:12px;
+  border:1px solid var(--red-700); box-shadow:0 12px 36px rgba(0,0,0,.5);
+}
+
+/* ---------- การ์ดหลักหน้าลูกค้า ---------- */
+.hero-card{
+  background:
+    radial-gradient(ellipse 600px 300px at 0% 0%, rgba(216,30,58,.12), transparent 65%),
+    var(--black-900) !important;
+  border-color:var(--red-700) !important;
+}
+
+/* ---------- ตัวเลือกสถานะแบบกดง่ายบนมือถือ ---------- */
+.status-picker{ display:flex; flex-wrap:wrap; gap:8px; }
+.sp-opt{ cursor:pointer; margin:0; }
+.sp-opt input{ position:absolute; opacity:0; width:0; height:0; }
+.sp-opt .status-badge{ opacity:.45; transition:opacity .2s var(--ease), transform .2s var(--ease); }
+.sp-opt input:checked + .status-badge{
+  opacity:1; transform:scale(1.06);
+  box-shadow:0 0 0 2px var(--red-500);
+}
+
+/* ---------- Preview รูปก่อนอัปโหลด ---------- */
+.preview-grid{ display:flex; gap:8px; flex-wrap:wrap; }
+.pv{ width:84px; text-align:center; }
+.pv img{ width:84px; height:84px; object-fit:cover; border-radius:8px; border:1px solid var(--red-700); }
+.pv span{ display:block; font-size:.6rem; color:var(--gray-500); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+/* ---------- Staff profile card (ข้อ 9) ---------- */
+.staff-card{ text-align:center; }
+.staff-avatar{
+  width:96px; height:96px; border-radius:50%; object-fit:cover; margin:0 auto .8rem;
+  border:3px solid var(--red-600); box-shadow:0 8px 24px rgba(216,30,58,.35); display:block;
+}
+.staff-avatar-empty{
+  width:96px; height:96px; border-radius:50%; margin:0 auto .8rem;
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-display); font-size:2rem; font-weight:700;
+  background:linear-gradient(135deg, var(--red-600), var(--red-700));
+  color:var(--white); border:3px solid var(--red-500);
+}
+.field-error{ color:var(--red-glow); font-size:.75rem; margin-top:.2rem; }
+.is-invalid{ border-color:var(--red-500) !important; }
+
+/* ---------- มือถือ: ให้ staff กดมือเดียวได้ (ข้อ 18) ---------- */
+@media (max-width: 767.98px){
+  .plate-lg{ font-size:1.2rem; }
+  .veh-thumb{ height:140px; }
+  .kpi-value{ font-size:1.35rem; }
+  .timeline{ padding-left:22px; }
+  .tl-dot{ left:-22px; width:14px; height:14px; }
+  .modal-footer .btn, .status-picker .status-badge{ min-height:38px; display:inline-flex; align-items:center; }
+  .gallery{ grid-template-columns:repeat(auto-fill, minmax(90px,1fr)); }
+}
+
+@media print{ .view-toggle-wrap, .navbar, .stripe-bar{ display:none !important; } }

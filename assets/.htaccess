@@ -1,0 +1,5 @@
+# โฟลเดอร์รูปที่ผู้ใช้อัปโหลด: ห้ามรันสคริปต์ใดๆ ในนี้เด็ดขาด (กันอัปโหลดไฟล์อันตรายแล้วเรียกใช้)
+Options -Indexes -ExecCGI
+<FilesMatch "\.(php[0-9]?|phtml|phar|pl|py|cgi|sh)$">
+    Require all denied
+</FilesMatch>
